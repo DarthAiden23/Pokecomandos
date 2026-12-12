@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comandos del Minijuego Pokémon</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #ffcb05; /* Amarillo Pikachu */
+            text-shadow: 2px 2px 0px #3b4cca; /* Azul Pokémon */
+        }
+        h2 {
+            color: #3b4cca;
+            border-bottom: 2px solid #3b4cca;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #3b4cca;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        code {
+            background-color: #eee;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #d32f2f;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Guía de Comandos Pokémon</h1>
+    <p>¡Bienvenido al minijuego! Aquí tienes la lista completa de comandos que puedes usar en el chat.</p>
+
+    <h2>🔴 Captura y Colección</h2>
+    <table>
+        <tr>
+            <th>Comando</th>
+            <th>Descripción</th>
+        </tr>
+        <tr>
+            <td><code>!catch</code></td>
+            <td>Atrapa un Pokémon (tienes que añadir el número de la generación de la 1 a la 9 ejemplo: !catch1) Si acumulas 10 tiradas puedes usar !catch1x10.</td>
+        </tr>
+        <tr>
+            <td><code>!pokedex</code></td>
+            <td>Muestra tu colección de Pokémon (tienes que añadir el número de la generación de la 1 a la 9 ejemplo: !pokedex1).</td>
+        </tr>
+        <tr>
+            <td><code>!profile</code></td>
+            <td>Muestra tu perfil de entrenador (opcionalmente puedes ver el de otro con @usuario).</td>
+        </tr>
+        <tr>
+            <td><code>!pulls</code></td>
+            <td>Muestra tu moneda actual (tus "pulls").</td>
+        </tr>
+    </table>
+
+    <h2>⚔️ Combates y Equipos</h2>
+    <table>
+        <tr>
+            <th>Comando</th>
+            <th>Descripción</th>
+        </tr>
+        <tr>
+            <td><code>!equip</code></td>
+            <td>Equipa un Pokémon en un espacio de tu equipo (del 1 al 6) seguido del número de pokedex del Pokémon.</td>
+        </tr>
+        <tr>
+            <td><code>!fight</code></td>
+            <td>Reta a otro entrenador a pelear.</td>
+        </tr>
+        <tr>
+            <td><code>!accept</code></td>
+            <td>Acepta una pelea pendiente.</td>
+        </tr>
+        <tr>
+            <td><code>!ranking</code></td>
+            <td>Muestra la tabla de clasificación de los mejores entrenadores.</td>
+        </tr>
+    </table>
+
+    <h2>🔄 Intercambios y Economía</h2>
+    <table>
+        <tr>
+            <th>Comando</th>
+            <th>Descripción</th>
+        </tr>
+        <tr>
+            <td><code>!trade</code></td>
+            <td>Inicia un intercambio con otro usuario.</td>
+        </tr>
+        <tr>
+            <td><code>!accepttrade</code></td>
+            <td>Acepta una oferta de intercambio pendiente.</td>
+        </tr>
+        <tr>
+            <td><code>!bet</code></td>
+            <td>Apuesta parte de tu moneda en un combate o evento.</td>
+        </tr>
+    </table>
+
+    <h2>♻️ Reciclaje y Mejoras</h2>
+    <table>
+        <tr>
+            <th>Comando</th>
+            <th>Descripción</th>
+        </tr>
+        <tr>
+            <td><code>!dup3</code></td>
+            <td>Recicla 3 Pokémon duplicados a cambio de una captura gratis.</td>
+        </tr>
+        <tr>
+            <td><code>!dup10</code></td>
+            <td>Combina 10 Pokémon duplicados para crear un Pokémon Shiny (variocolor).</td>
+        </tr>
+    </table>
+
+</body>
+</html>
