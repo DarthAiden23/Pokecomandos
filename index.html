@@ -120,6 +120,16 @@
             margin-bottom: 5px;
             color: #3b4cca;
         }
+        .sub-section {
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #ccc;
+        }
+        .sub-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
         .equip-input {
             padding: 5px 8px;
             border: 1px solid #3b4cca;
@@ -152,8 +162,14 @@
                     <code>!catch</code>
                     <button class="copy-btn" onclick="toggleGenSelector('catch', this)">Elegir generación</button>
                     <div id="gen-catch" class="gen-selector">
-                        <div class="step-title">Paso 2: Elige la generación (1-9)</div>
-                        <div id="catch-buttons"></div>
+                        <div class="sub-section">
+                            <div class="step-title">Capturar 1 tirada</div>
+                            <div id="catch-buttons"></div>
+                        </div>
+                        <div class="sub-section">
+                            <div class="step-title">Capturar 10 tiradas</div>
+                            <div id="catch10-buttons"></div>
+                        </div>
                     </div>
                 </div>
             </td>
@@ -165,7 +181,7 @@
                     <code>!pokedex</code>
                     <button class="copy-btn" onclick="toggleGenSelector('pokedex', this)">Elegir generación</button>
                     <div id="gen-pokedex" class="gen-selector">
-                        <div class="step-title">Paso 2: Elige la generación (1-9)</div>
+                        <div class="step-title">Elige la generación (1-9)</div>
                         <div id="pokedex-buttons"></div>
                     </div>
                 </div>
@@ -204,7 +220,7 @@
                     <code>!equip</code>
                     <button class="copy-btn" onclick="toggleEquipSelector(this)">Elegir equipo</button>
                     <div id="equip-selector" class="gen-selector">
-                        <div class="step-title">Paso 2: Elige el espacio (1-6)</div>
+                        <div class="step-title">Elige el espacio (1-6)</div>
                         <div id="equip-slot-buttons"></div>
                         <div class="equip-row">
                             <label for="equip-pokemon-number" style="font-size:0.9em; font-weight:bold; color:#3b4cca;">Nº Pokédex:</label>
@@ -328,15 +344,28 @@
             selector.classList.toggle('active');
 
             if (selector.classList.contains('active')) {
-                if (type === 'catch' && document.getElementById('catch-buttons').children.length === 0) {
-                    for (let i = 1; i <= 9; i++) {
-                        const btn = document.createElement('button');
-                        btn.className = 'gen-btn';
-                        btn.innerText = 'Gen ' + i;
-                        btn.onclick = function() {
-                            copyCommand('!catch' + i, btn);
-                        };
-                        document.getElementById('catch-buttons').appendChild(btn);
+                if (type === 'catch') {
+                    if (document.getElementById('catch-buttons').children.length === 0) {
+                        for (let i = 1; i <= 9; i++) {
+                            const btn = document.createElement('button');
+                            btn.className = 'gen-btn';
+                            btn.innerText = 'Gen ' + i;
+                            btn.onclick = function() {
+                                copyCommand('!catch' + i, btn);
+                            };
+                            document.getElementById('catch-buttons').appendChild(btn);
+                        }
+                    }
+                    if (document.getElementById('catch10-buttons').children.length === 0) {
+                        for (let i = 1; i <= 9; i++) {
+                            const btn = document.createElement('button');
+                            btn.className = 'gen-btn';
+                            btn.innerText = 'Gen ' + i + ' (x10)';
+                            btn.onclick = function() {
+                                copyCommand('!catch' + i + 'x10', btn);
+                            };
+                            document.getElementById('catch10-buttons').appendChild(btn);
+                        }
                     }
                 } else if (type === 'pokedex' && document.getElementById('pokedex-buttons').children.length === 0) {
                     for (let i = 1; i <= 9; i++) {
