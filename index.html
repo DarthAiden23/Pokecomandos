@@ -9,14 +9,14 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f4f4f9;
             color: #333;
-            max-width: 800px;
+            max-width: 850px;
             margin: 0 auto;
             padding: 20px;
         }
         h1 {
             text-align: center;
-            color: #ffcb05; /* Amarillo Pikachu */
-            text-shadow: 2px 2px 0px #3b4cca; /* Azul Pokémon */
+            color: #ffcb05;
+            text-shadow: 2px 2px 0px #3b4cca;
         }
         h2 {
             color: #3b4cca;
@@ -51,12 +51,77 @@
             color: #d32f2f;
             font-family: monospace;
         }
+        .cmd-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .copy-btn {
+            background-color: #3b4cca;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 0.8em;
+            font-weight: bold;
+            transition: background-color 0.2s, transform 0.1s;
+            white-space: nowrap;
+        }
+        .copy-btn:hover {
+            background-color: #2a3a99;
+        }
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+        .copy-btn.copied {
+            background-color: #28a745;
+        }
+        /* Estilos para el selector de generación */
+        .gen-selector {
+            display: none;
+            margin-top: 8px;
+            padding: 8px;
+            background-color: #eef;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            width: 100%;
+        }
+        .gen-selector.active {
+            display: block;
+        }
+        .gen-btn {
+            background-color: white;
+            color: #3b4cca;
+            border: 1px solid #3b4cca;
+            border-radius: 4px;
+            padding: 4px 8px;
+            margin: 3px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85em;
+            transition: all 0.1s;
+        }
+        .gen-btn:hover {
+            background-color: #3b4cca;
+            color: white;
+        }
+        .gen-btn:active {
+            transform: scale(0.95);
+        }
+        .step-title {
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #3b4cca;
+        }
     </style>
 </head>
 <body>
 
     <h1>Guía de Comandos Pokémon</h1>
-    <p>¡Bienvenido al minijuego! Aquí tienes la lista completa de comandos que puedes usar en el chat.</p>
+    <p>¡Bienvenido al minijuego! Haz clic en <b>Copiar</b> o usa los selectores por pasos para copiar el comando exacto que necesitas.</p>
 
     <h2>🔴 Captura y Colección</h2>
     <table>
@@ -65,19 +130,47 @@
             <th>Descripción</th>
         </tr>
         <tr>
-            <td><code>!catch</code></td>
-            <td>Atrapa un Pokémon (tienes que añadir el número de la generación de la 1 a la 9 ejemplo: !catch1) Si acumulas 10 tiradas puedes usar !catch1x10.</td>
+            <td>
+                <div class="cmd-cell">
+                    <code>!catch</code>
+                    <button class="copy-btn" onclick="toggleGenSelector('catch', this)">Elegir generación</button>
+                    <div id="gen-catch" class="gen-selector">
+                        <div class="step-title">Paso 2: Elige la generación (1-9)</div>
+                        <div id="catch-buttons"></div>
+                    </div>
+                </div>
+            </td>
+            <td>Atrapa un Pokémon (tienes que añadir el número de la generación de la 1 a la 9 ejemplo: !catch1). Si acumulas 10 tiradas puedes usar !catch1x10.</td>
         </tr>
         <tr>
-            <td><code>!pokedex</code></td>
+            <td>
+                <div class="cmd-cell">
+                    <code>!pokedex</code>
+                    <button class="copy-btn" onclick="toggleGenSelector('pokedex', this)">Elegir generación</button>
+                    <div id="gen-pokedex" class="gen-selector">
+                        <div class="step-title">Paso 2: Elige la generación (1-9)</div>
+                        <div id="pokedex-buttons"></div>
+                    </div>
+                </div>
+            </td>
             <td>Muestra tu colección de Pokémon (tienes que añadir el número de la generación de la 1 a la 9 ejemplo: !pokedex1).</td>
         </tr>
         <tr>
-            <td><code>!profile</code></td>
+            <td>
+                <div class="cmd-cell">
+                    <code>!profile</code>
+                    <button class="copy-btn" onclick="copyCommand('!profile', this)">Copiar</button>
+                </div>
+            </td>
             <td>Muestra tu perfil de entrenador.</td>
         </tr>
         <tr>
-            <td><code>!pulls</code></td>
+            <td>
+                <div class="cmd-cell">
+                    <code>!pulls</code>
+                    <button class="copy-btn" onclick="copyCommand('!pulls', this)">Copiar</button>
+                </div>
+            </td>
             <td>Muestra tu moneda actual (tus "tiros" para capturar nuevos Pokémon).</td>
         </tr>
     </table>
@@ -89,19 +182,39 @@
             <th>Descripción</th>
         </tr>
         <tr>
-            <td><code>!equip</code></td>
+            <td>
+                <div class="cmd-cell">
+                    <code>!equip</code>
+                    <button class="copy-btn" onclick="copyCommand('!equip', this)">Copiar</button>
+                </div>
+            </td>
             <td>Equipa un Pokémon en un espacio de tu equipo (del 1 al 6) seguido del número de pokedex del Pokémon Ejemplo: !equip1 #151.</td>
         </tr>
         <tr>
-            <td><code>!fight</code></td>
+            <td>
+                <div class="cmd-cell">
+                    <code>!fight</code>
+                    <button class="copy-btn" onclick="copyCommand('!fight', this)">Copiar</button>
+                </div>
+            </td>
             <td>Reta a otro entrenador a pelear.</td>
         </tr>
         <tr>
-            <td><code>!accept</code></td>
+            <td>
+                <div class="cmd-cell">
+                    <code>!accept</code>
+                    <button class="copy-btn" onclick="copyCommand('!accept', this)">Copiar</button>
+                </div>
+            </td>
             <td>Acepta una pelea pendiente.</td>
         </tr>
         <tr>
-            <td><code>!ranking</code></td>
+            <td>
+                <div class="cmd-cell">
+                    <code>!ranking</code>
+                    <button class="copy-btn" onclick="copyCommand('!ranking', this)">Copiar</button>
+                </div>
+            </td>
             <td>Muestra la tabla de clasificación de los mejores entrenadores.</td>
         </tr>
     </table>
@@ -113,15 +226,30 @@
             <th>Descripción</th>
         </tr>
         <tr>
-            <td><code>!trade</code></td>
+            <td>
+                <div class="cmd-cell">
+                    <code>!trade</code>
+                    <button class="copy-btn" onclick="copyCommand('!trade', this)">Copiar</button>
+                </div>
+            </td>
             <td>Inicia un intercambio con otro usuario.</td>
         </tr>
         <tr>
-            <td><code>!accepttrade</code></td>
+            <td>
+                <div class="cmd-cell">
+                    <code>!accepttrade</code>
+                    <button class="copy-btn" onclick="copyCommand('!accepttrade', this)">Copiar</button>
+                </div>
+            </td>
             <td>Acepta una oferta de intercambio pendiente.</td>
         </tr>
         <tr>
-            <td><code>!bet</code></td>
+            <td>
+                <div class="cmd-cell">
+                    <code>!bet</code>
+                    <button class="copy-btn" onclick="copyCommand('!bet', this)">Copiar</button>
+                </div>
+            </td>
             <td>Apuesta parte de tu moneda en un combate o evento.</td>
         </tr>
     </table>
@@ -133,14 +261,67 @@
             <th>Descripción</th>
         </tr>
         <tr>
-            <td><code>!dup3</code></td>
+            <td>
+                <div class="cmd-cell">
+                    <code>!dup3</code>
+                    <button class="copy-btn" onclick="copyCommand('!dup3', this)">Copiar</button>
+                </div>
+            </td>
             <td>Recicla 3 Pokémon duplicados a cambio de una captura gratis.</td>
         </tr>
         <tr>
-            <td><code>!dup10</code></td>
+            <td>
+                <div class="cmd-cell">
+                    <code>!dup10</code>
+                    <button class="copy-btn" onclick="copyCommand('!dup10', this)">Copiar</button>
+                </div>
+            </td>
             <td>Combina 10 Pokémon duplicados para crear un Pokémon Shiny (variocolor).</td>
         </tr>
     </table>
+
+    <script>
+        // Función para copiar un texto y dar feedback visual
+        function copyCommand(command, btnElement) {
+            navigator.clipboard.writeText(command).then(() => {
+                const originalText = btnElement.innerText;
+                btnElement.innerText = '¡Copiado!';
+                btnElement.classList.add('copied');
+
+                setTimeout(() => {
+                    btnElement.innerText = originalText;
+                    btnElement.classList.remove('copied');
+                }, 1500);
+            }).catch(err => {
+                console.error('Error al copiar: ', err);
+                alert('Hubo un problema al copiar. Por favor, copia manualmente el texto.');
+            });
+        }
+
+        // Mostrar/ocultar el selector de generación
+        function toggleGenSelector(type, btnElement) {
+            const selector = document.getElementById('gen-' + type);
+            selector.classList.toggle('active');
+
+            // Si se abre por primera vez, rellenar los botones de generación
+            if (selector.classList.contains('active') && selector.querySelector('.gen-btn') === null) {
+                const container = document.getElementById(type + '-buttons');
+                for (let i = 1; i <= 9; i++) {
+                    const btn = document.createElement('button');
+                    btn.className = 'gen-btn';
+                    btn.innerText = 'Gen ' + i;
+                    btn.onclick = function() {
+                        copyCommand('!' + type + i, btn);
+                        // Opcional: cerrar el selector después de copiar
+                        setTimeout(() => {
+                            selector.classList.remove('active');
+                        }, 500);
+                    };
+                    container.appendChild(btn);
+                }
+            }
+        }
+    </script>
 
 </body>
 </html>
